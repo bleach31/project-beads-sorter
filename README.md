@@ -6,6 +6,13 @@
 ビーズを自動仕分けするシステムのプロジェクトです。  
 ソフトウェア（画像認識・制御）と3Dプリント用CADデータを含みます。
 
+## ハードウェアの製作
+
+- [CAD部品一覧・印刷ガイド](impl/cad/README.md) — 実機採用データ、画像、印刷手順
+- [購入部品BOM（1台分）](impl/hardware/BOM.md)
+- [Raspberry Pi接続表・電源配線](impl/hardware/wiring.md)
+- [旧購入計画](docs/shopping_list.rst) — 参考資料。現行の製作用BOMとは区別する。
+
 ## セットアップ（Raspberry Pi 実機）
 
 **Raspberry Pi では、最初に `uv sync` を単独で実行しないこと。**
@@ -117,10 +124,9 @@ project-beads-sorter/
 │   │       ├── vision/       # ビーズ色認識
 │   │       └── ejector/      # 仕分け（排出）機構制御
 │   ├── cad/                  # 3Dプリント用CADデータ
-│   │   ├── parts/            # 個別パーツ
-│   │   ├── assembly/         # アセンブリデータ
-│   │   └── exports/          # エクスポート済み STL/STEP
-│   └── hardware/             # 回路図・配線図
+│   │   ├── README.md        # 採用部品一覧・印刷ガイド
+│   │   └── parts/            # 機構別CAD・旧試作品（archive）
+│   └── hardware/             # 購入部品BOM・配線表
 ├── tests/                    # テストコード
 └── docs/                     # ドキュメント（Sphinx + sphinx-needs）
 ```

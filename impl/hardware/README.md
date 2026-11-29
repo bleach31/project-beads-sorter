@@ -1,3 +1,7 @@
 # Hardware
 
-回路図・配線図・BOM（部品表）などの電子回路関連ドキュメントを格納します。
+- [購入部品BOM（1台分）](BOM.md)
+- [Raspberry Pi接続表・電源配線](wiring.md)
+- [CAD・印刷・組立](../cad/README.md)
+
+旧購入計画は [shopping_list](../../docs/shopping_list.rst) を参照。
