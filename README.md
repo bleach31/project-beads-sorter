@@ -1,9 +1,10 @@
 # Project Beads Sorter
 
 [![CI](https://github.com/bleach31/project-beads-sorter/actions/workflows/ci.yml/badge.svg)](https://github.com/bleach31/project-beads-sorter/actions/workflows/ci.yml)
-📖 [ドキュメント](https://bleach31.github.io/project-beads-sorter/)
 
 アイロンビーズを自動で10色に仕分けする装置です。ソフトウェア（画像認識・制御）と3Dプリント用CADデータを含みます。
+
+<img src="https://github.com/user-attachments/assets/a1a0dab6-d893-4b89-bb44-b53181c55597" alt="完成したアイロンビーズ自動仕分け機" width="480" />
 
 ## 開発の背景
 
@@ -25,7 +26,6 @@
 - [CAD部品一覧・印刷ガイド](impl/cad/README.md) — 実機採用データ、画像、印刷手順
 - [購入部品BOM（1台分）](impl/hardware/BOM.md)
 - [Raspberry Pi接続表・電源配線](impl/hardware/wiring.md)
-- [旧購入計画](docs/shopping_list.rst) — 参考資料。現行の製作用BOMとは区別する。
 
 ## セットアップ（Raspberry Pi 実機）
 
@@ -100,7 +100,7 @@ GPIO19がAlt5のPWM機能になっており、チャンネル1を利用できる
 PWMデバイス（npwmが2以上）が存在することを確認する。
 PWMのexport、周期、デューティ比の設定はアプリが行うため、手動操作は不要。
 サーボの電源には外部5 V電源を使い、Raspberry PiとGNDを共通にする。
-詳細は [GPIO19でサーボを制御する](docs/servo_pwm.rst) を参照。
+詳細は [GPIO19でサーボを制御する](impl/hardware/servo_pwm.md) を参照。
 
 ### 3. カメラの確認と起動
 
@@ -142,14 +142,14 @@ project-beads-sorter/
 │   │   └── parts/            # 機構別CAD・旧試作品（archive）
 │   └── hardware/             # 購入部品BOM・配線表
 ├── tests/                    # テストコード
-└── docs/                     # ドキュメント（Sphinx + sphinx-needs）
+└── ci/                       # CI（Lint・テスト）
 ```
 
 ## Web UI
 
 Pi Camera、ステッピングモーター、押し出しサーボを接続したRaspberry Piで起動する。
 サーボ用ハードウェアPWMの設定は
-[GPIO19でサーボを制御する](https://bleach31.github.io/project-beads-sorter/servo_pwm.html)
+[GPIO19でサーボを制御する](impl/hardware/servo_pwm.md)
 を参照する。
 
 起動は上記の「セットアップ（Raspberry Pi 実機）」を参照する。
@@ -202,18 +202,13 @@ SG90の既定位置は待機90度、押し出し175度。設定値は「校正�
 
 ## 開発PC向けセットアップ（Raspberry Pi 実機用ではない）
 
-PCでソフトウェア開発・テスト・ドキュメント生成を行う場合の手順。
+PCでソフトウェア開発・テストを行う場合の手順。
 
 ```bash
 uv sync --group dev
 uv run pytest
 
-# ドキュメント生成
-uv sync --group docs
-uv run sphinx-build docs docs/_build/html
 ```
-
-生成されたドキュメントは `docs/_build/html/index.html` で閲覧できる。
 
 GPIOを接続せず画面とAPIだけを確認する場合はシミュレーションモードで起動する。
 開発PCにPi Cameraがない場合、カメラ映像は利用できない。

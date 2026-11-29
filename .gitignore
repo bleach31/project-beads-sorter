@@ -14,9 +14,6 @@ build/
 .venv/
 .python-version
 
-# Sphinx documentation
-docs/_build/
-
 # IDE
 .vscode/
 .idea/

@@ -45,4 +45,4 @@ flowchart LR
 
 - GPIOへ5V/3V電源を直接入力しない。SG90とULN2003は外部5V電源で給電し、PiとはGNDだけを共通化する（信号線を除く）。電源の＋端子同士を接続しない。
 - 5V電源はSG90のピーク電流とステッパーを同時に賄えるものを使う。実機電源容量は未確認。
-- SG90のPWM設定は [servo_pwm.rst](../../docs/servo_pwm.rst) を参照。
+- SG90のPWM設定は [ハードウェアPWM設定](servo_pwm.md) を参照。
