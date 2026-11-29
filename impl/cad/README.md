@@ -6,6 +6,10 @@
 
 ![フィーダー構成](parts/feeder/preview/final_overview.png)
 
+<img src="https://github.com/user-attachments/assets/613c3914-9a2e-45d6-b396-9f4e79fbb9db" alt="フィーダー内部とC型ローターの断面図" width="420" />
+
+C型ローターが回転し、ビーズを出口のチューブへ送る。
+
 [製作・印刷ガイド](parts/feeder/README_ja.md) / [組立説明](parts/feeder/docs/assembly_ja.md)
 
 - [本体（P1S PLA スライス済）](parts/feeder/print/01_feeder_P1S_PLA_sliced.3mf)
